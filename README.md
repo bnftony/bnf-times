@@ -2,7 +2,7 @@
 
 Public pick-a-time page for BNF Construction roof inspections in Connecticut.
 
-Homeowners open the page, tap a time, and send a text to confirm. Times are baked into the page whenever the open-slots list is refreshed.
+Homeowners open the page, tap a time, and send a text to confirm. The page loads current open times when it opens, and falls back to a saved list if that takes more than about 3 seconds or fails.
 
 Intended live page: https://ripshit13.github.io/bnf-times/
 
