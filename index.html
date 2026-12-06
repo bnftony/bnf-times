@@ -22,7 +22,7 @@ a.t:active{background:#1f4f86}a.none{display:block;margin-top:26px;text-align:ce
 <a class="none" id="none" href="sms:+18609821563?&amp;body=None%20of%20these%20times%20work%20for%20me%2C%20can%20you%20suggest%20others%3F">None of these work</a>
 <p class="note">Tony will text back to confirm your appointment.</p>
 </main>
-<footer id="ft">BNF Construction &middot; Cromwell, CT &middot; times updated 12/5 10:40 PM ET</footer>
+<footer id="ft">BNF Construction &middot; Cromwell, CT &middot; times updated 12/5 10:52 PM ET</footer>
 <script>
 var PHONE="+18609821563";
 var TIMES_URL="https://textdb.dev/api/data/79F85629BD57CFFD206762A1BC4C38B09D5F489C06B81C179FEF973678E256E6";
@@ -34,6 +34,29 @@ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="Mac
 function sms(body){return "sms:"+PHONE+(ios?"&":"?")+"body="+encodeURIComponent(body);}
 function smsHref(body){return "sms:"+PHONE+"?&body="+encodeURIComponent(body);}
 function nm(){return document.getElementById("nm").value.trim();}
+function applyNameFromQuery(){
+  var el=document.getElementById("nm");
+  if(!el)return;
+  var raw=null;
+  try{
+    if(typeof URLSearchParams==="function")raw=new URLSearchParams(window.location.search).get("name");
+    else{
+      var m=window.location.search.match(/[?&]name=([^&]*)/);
+      raw=m?decodeURIComponent(m[1].split("+").join(" ")):null;
+    }
+  }catch(e){return;}
+  if(raw==null)return;
+  var name="";
+  raw=String(raw);
+  for(var i=0;i<raw.length;i++){
+    var c=raw.charCodeAt(i);
+    if(c>=32&&c!==127)name+=raw.charAt(i);
+  }
+  name=name.trim();
+  if(!name)return;
+  if(name.length>60)name=name.slice(0,60);
+  el.value=name;
+}
 function pickBody(day,time){return "Hi Tony, I'll take "+day+" at "+time+" for the roof inspection.";}
 function go(e,body){e.preventDefault();location.href=sms(body);}
 function todayStamp(){
@@ -121,5 +144,6 @@ function loadLive(){
     })
     .catch(function(){clearTimeout(timer);hidePast();bindClicks();});
 }
+applyNameFromQuery();
 loadLive();
 </script></body></html>
